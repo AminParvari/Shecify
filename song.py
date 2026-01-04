@@ -1,20 +1,29 @@
 from llist import dllist
-#import main
+import main
 class song_library:
 
     library = dllist()
+    id = 1
 
     def __init__(self, name, artist, year, duration):
         self.name = name 
         self.artist = artist
         self.year = year
         self.duration = duration 
+        self.id = song_library.id
+        song_library.id +=1
 
     def add_song(self):
         song_library.library.append(self)
-        print(f"Added {self.name} by {self.artist}")
+        print(f"Added {self.name} by {self.artist}, ID:{self.id}")
 
-
-
-song1 = song_library("ghased", "ebi", 1970, 200)
-song1.add_song()
+    def delete_song(self, song_id):
+        found = False
+        for song in song_library.library:
+            if song.id == song_id:
+                song_library.library.remove(song)
+                print(f"Deleted {self.name} by {self.artist}, ID: {self.id}")
+                found = True
+                break
+        if not found:
+            print(f"No song found with id: {self.id}")
