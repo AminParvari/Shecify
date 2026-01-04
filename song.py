@@ -27,3 +27,14 @@ class song_library:
                 break
         if not found:
             print(f"No song found with id: {self.id}")
+
+    def search_song(self, keyword):
+        found = False
+        keyword = keyword.lower()
+        for song in song_library.library:
+            if keyword in song.name.lower() or song.artist.lower():
+                print(f"Founded: ID: {song.id}, Name: {song.id}, Artist: {song.artist}")
+                found = True
+        if not found:
+            print(f"No songs found matching: '{keyword}'")
+
