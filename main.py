@@ -1,4 +1,7 @@
-from song import song_library
+from song_library import song_library
+from create_queue import create_queue
+from history_stack import historystack
+from player import player
 
 
 def show_menu():
@@ -19,10 +22,17 @@ def show_menu():
 
 
 def main():
+    library = song_library("", "", 0, 0)
+    queue = create_queue()
+    history = historystack()
+    player = player(library, queue, history)
+        
 
-    while True:
-        choice = int(input("Enter Your Choice:"))
-
+    while True: 
+        try:
+            choice = int(input("Enter Your Choice: "))
+        except:
+            print("Please enter a number: ")
         if choice == 1:
             name = input("Name: ")
             artist = input("Artist: ")
@@ -43,10 +53,14 @@ def main():
             temp.search_song(keyword)
 
         elif choice == 4:
+            song_id = int(print("Song ID: "))
+            queue.add_to_queue(song_id)
 
         elif choice == 5:
+            player.play_next()
         
         elif choice == 6:
+            player.play_previous()
 
         elif choice == 7:
         
@@ -55,9 +69,11 @@ def main():
         elif choice == 9:
 
         elif choice == 0:
+            print("Goodbye")
+            break
 
         else :
-            print ("Enter a value number")
+            print ("Enter a correct number")
 
 
 
