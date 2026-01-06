@@ -7,7 +7,7 @@ Shecify is a simple command-line music library application.
 
 ---
 
-# Features
+## Features
 - Add songs
 - Search songs by name or artist
 - Delete songs by ID
@@ -15,7 +15,7 @@ Shecify is a simple command-line music library application.
 
 ---
 
-# Project Structure
+## Project Structure
 - `main.py` → Main program
 - `song_library.py` → Song class and library management
 - `create_queue.py` → Create, add, and delete songs from the queue
@@ -24,12 +24,20 @@ Shecify is a simple command-line music library application.
 
 ---
 
-# Requirements
+## Requirements
 - Python 3
 - Microsoft C++ Build Tools (required for installing `llist` on Windows)
 - Python package `llist` (used for creating doubly linked lists) 
 
 ---
 
-# Author
+## Setup
+
+1. Create a virtual environment:
+   ```bash
+   python -m venv venv
+
+   ---
+   
+## Author
 **Amin Parvari**
