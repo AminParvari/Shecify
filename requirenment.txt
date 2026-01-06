@@ -1,2 +1,1 @@
-Microsoft C++ Build Tools
-pip install llist
+llist
